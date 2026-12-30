@@ -7,15 +7,14 @@ import SwiftUI
 
 struct ProductDetailView: View {
 
-    let viewModel: ProductDetailViewModel
+    @State private var viewModel: ProductDetailViewModel
+
+    init(productID: Product.ID, repository: any CatalogRepository) {
+        _viewModel = State(initialValue: ProductDetailViewModel(productID: productID, repository: repository))
+    }
 
     var body: some View {
         VStack {
-            Rectangle()
-                .fill(Colors.yellow)
-                .edgesIgnoringSafeArea(.all)
-                .frame(height: 1)
-
             switch viewModel.state {
             case .loading:
                 Spacer()
@@ -31,6 +30,8 @@ struct ProductDetailView: View {
                 }
             }
         }
+        .navigationTitle(Constants.Products.Localizable.titleDetail)
+        .brandNavigationBar()
         .task {
             await viewModel.loadIfNeeded()
         }
@@ -84,7 +85,8 @@ struct ProductDetailView: View {
 
 struct ProductDetailView_Previews: PreviewProvider {
     static var previews: some View {
-        ProductDetailView(viewModel: ProductDetailViewModel(productID: "MCO900137",
-                                                            repository: SampleCatalogRepository()))
+        NavigationStack {
+            ProductDetailView(productID: "MCO900137", repository: SampleCatalogRepository())
+        }
     }
 }
