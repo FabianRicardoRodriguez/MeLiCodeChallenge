@@ -7,7 +7,6 @@
 
 import Foundation
 import SwiftUI
-import Kingfisher
 
 struct ProductItemView: View {
     //MARK: - States
@@ -27,13 +26,7 @@ struct ProductItemView: View {
                     HStack {
                         VStack {
                             // Thumbnail
-                            KFImage(productItemObservableObject.product.thumbnailUrl)
-                                .placeholder {
-                                    // Placeholder while downloading
-                                    Image("DefaultImage", bundle: nil)
-                                        .aspectRatio(contentMode: .fit)
-                                }
-                                .resizable()
+                            RemoteImage(url: productItemObservableObject.product.thumbnailUrl)
                                 .frame(width: 100, height: 100, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
                                 
                                 .aspectRatio(contentMode: .fit)

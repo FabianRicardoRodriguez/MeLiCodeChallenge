@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 
 struct ProductDetailView: View {
     
@@ -32,13 +31,7 @@ struct ProductDetailView: View {
                     LazyVStack(alignment: .leading) {
                         TabView() {
                             ForEach(productDetailViewObservableObject.productDetail.pictures, id: \.id) { picture in
-                                KFImage(picture.url)
-                                    .placeholder {
-                                        // Placeholder while downloading
-                                        Image("DefaultImage", bundle: nil)
-                                            .aspectRatio(contentMode: .fit)
-                                    }
-                                    .resizable()
+                                RemoteImage(url: picture.url)
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: imageSize, height: imageSize, alignment: .center)
                             }
