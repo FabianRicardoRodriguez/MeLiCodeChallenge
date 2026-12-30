@@ -2,44 +2,32 @@
 //  LoaderSpinnerAnimationView.swift
 //  MeLiCodeChallenge
 //
-//  Created by Fabián Ricardo Rodríguez Avellaneda on 22/06/21.
+//  Created by Fabián Ricardo Rodríguez Avellaneda on 27/06/21.
 //
 
 import SwiftUI
 
+/// A spinning arc with a "Loading" caption, shown while the product detail loads.
 struct LoaderSpinnerAnimationView: View {
-    
-    @State private var isLoading = false
-    @State var degress = 10.0
-    
+
+    @State private var isSpinning = false
+
     var body: some View {
         VStack {
             Circle()
                 .trim(from: 0.0, to: 0.65)
-                .stroke(isLoading ? Colors.yellow : Colors.blue, lineWidth: 5.0)
+                .stroke(Colors.blue, style: StrokeStyle(lineWidth: 5.0, lineCap: .round))
                 .frame(width: 80, height: 80)
-                .rotationEffect(Angle(degrees: degress))
-                .onAppear() {
-                    self.start()
+                .rotationEffect(.degrees(isSpinning ? 360 : 0))
+                // A repeating SwiftUI animation replaces the Timer that changed the angle
+                // from a closure outside the main actor.
+                .animation(.linear(duration: 1).repeatForever(autoreverses: false), value: isSpinning)
+                .onAppear {
+                    isSpinning = true
                 }
-            
+
             Text("Loading ...")
                 .padding()
-        }
-    }
-}
-
-extension LoaderSpinnerAnimationView {
-    func start() {
-        Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { timer in
-            withAnimation {
-                self.degress += 10.0
-            }
-            
-            if self.degress == 360.0 {
-                self.degress = 0.0
-                self.isLoading.toggle()
-            }
         }
     }
 }
