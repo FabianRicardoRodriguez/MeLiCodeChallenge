@@ -25,7 +25,7 @@ struct HomeView: View {
                 categories
             }
         }
-        .navigationTitle(Constants.Categories.Localizable.title)
+        .navigationTitle("Categories")
         .brandNavigationBar()
         .productSearch(viewModel.search)
         .task {
@@ -49,6 +49,9 @@ struct HomeView: View {
                             CategoryCard(category: category)
                         }
                         .buttonStyle(.plain)
+                        // VoiceOver reads the card as one button with the category's name.
+                        .accessibilityLabel(category.name)
+                        .accessibilityIdentifier("category-\(category.id)")
                     }
                 }
                 .padding(25)
@@ -70,13 +73,19 @@ private struct SampleDataNotice: View {
             .font(.footnote)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("sample-data-notice")
     }
 }
 
-struct HomeView_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationStack {
-            HomeView(repository: SampleCatalogRepository(), showsSampleDataNotice: true)
-        }
+#Preview("Sample data") {
+    NavigationStack {
+        HomeView(repository: SampleCatalogRepository(), showsSampleDataNotice: true)
     }
+}
+
+#Preview("Dark") {
+    NavigationStack {
+        HomeView(repository: SampleCatalogRepository())
+    }
+    .preferredColorScheme(.dark)
 }

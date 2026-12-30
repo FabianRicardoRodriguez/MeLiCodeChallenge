@@ -6,17 +6,24 @@
 import SwiftUI
 
 /// Shimmering placeholder rows, shown while a list loads.
+/// VoiceOver reads the whole placeholder as "Loading…".
 struct LoadingListView: View {
     var body: some View {
         ScrollView {
-            VStack {
-                ForEach(0...2, id: \.self) { _ in
+            VStack(spacing: 20) {
+                ForEach(0..<3, id: \.self) { _ in
                     ListAnimationView()
-                        .frame(height: 180)
-                        .padding()
                 }
             }
+            .padding()
         }
-        .padding(.bottom, 1)
+        .scrollDisabled(true)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Loading…")
+        .accessibilityIdentifier("loading")
     }
+}
+
+#Preview {
+    LoadingListView()
 }

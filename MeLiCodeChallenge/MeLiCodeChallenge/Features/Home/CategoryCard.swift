@@ -12,27 +12,32 @@ struct CategoryCard: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            Colors.gray
+            Color.cardBackground
 
             RemoteImage(url: category.pictureURL)
                 .scaledToFit()
 
             Text(category.name)
                 .font(.title).bold()
-                .background(Colors.gray)
-                .cornerRadius(5)
+                .padding(.horizontal, 4)
+                .background(Color.cardBackground, in: .rect(cornerRadius: 5))
                 .padding(20)
         }
-        // The same proportions the card had when its height was computed from the screen width.
+        // The card keeps its proportions on every screen width.
         .aspectRatio(0.9594, contentMode: .fit)
-        .cornerRadius(20)
+        .clipShape(.rect(cornerRadius: 20))
         .shadow(radius: 5)
     }
 }
 
-struct CategoryCard_Previews: PreviewProvider {
-    static var previews: some View {
-        CategoryCard(category: Category(id: "1", name: "Computación", pictureURL: nil))
-            .padding()
-    }
+#Preview("Light") {
+    CategoryCard(category: .preview)
+        .padding()
+}
+
+#Preview("Dark, large text") {
+    CategoryCard(category: .preview)
+        .padding()
+        .preferredColorScheme(.dark)
+        .dynamicTypeSize(.accessibility2)
 }

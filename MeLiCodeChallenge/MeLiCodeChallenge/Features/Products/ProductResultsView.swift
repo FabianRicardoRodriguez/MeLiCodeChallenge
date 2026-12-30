@@ -24,6 +24,9 @@ struct ProductResultsView: View {
                             ProductRow(product: product)
                         }
                         .buttonStyle(.plain)
+                        // VoiceOver reads the row as one button: title, price, installments, shipping.
+                        .accessibilityLabel(product.accessibilityLabel)
+                        .accessibilityIdentifier("product-\(product.id)")
                     }
                 }
                 .padding()
@@ -34,4 +37,18 @@ struct ProductResultsView: View {
             ErrorStateView(error: error, retry: retry)
         }
     }
+}
+
+#Preview("Loaded") {
+    NavigationStack {
+        ProductResultsView(state: .loaded([.preview]), retry: {})
+    }
+}
+
+#Preview("Empty") {
+    ProductResultsView(state: .empty, retry: {})
+}
+
+#Preview("Loading") {
+    ProductResultsView(state: .loading, retry: {})
 }

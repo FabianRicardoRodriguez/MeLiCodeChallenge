@@ -10,64 +10,87 @@ struct ProductRow: View {
 
     let product: Product
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack {
+        // With accessibility text sizes the labels go under the thumbnail,
+        // so the text has the full width of the row.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+            : AnyLayout(HStackLayout(spacing: 12))
+
+        layout {
             RemoteImage(url: product.thumbnailURL)
                 .scaledToFit()
                 .frame(width: 100, height: 100)
-                .background(Colors.darkGray)
-                .cornerRadius(20)
-                .shadow(radius: 5)
-                .padding(.leading, 10)
+                .background(Color.thumbnailBackground)
+                .clipShape(.rect(cornerRadius: 20))
 
             labels
-                .padding([.top, .bottom, .trailing], 10)
-
-            Spacer(minLength: 0)
         }
-        .frame(maxWidth: .infinity, minHeight: 180)
-        .background(Colors.gray)
-        .cornerRadius(15)
-        .shadow(radius: 10)
+        .padding(10)
+        .frame(maxWidth: .infinity, minHeight: 180, alignment: .leading)
+        .background(Color.cardBackground, in: .rect(cornerRadius: 15))
+        .shadow(radius: 5)
     }
 
     private var labels: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: 5) {
             Text(product.title)
+                .font(.body)
                 .multilineTextAlignment(.leading)
-                .lineLimit(2)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 4 : 2)
 
-            HStack {
-                Text(product.priceText)
-                    .font(.title)
-                Text(product.price.currencyCode)
-                    .font(.system(size: 15))
-                    .foregroundColor(Colors.green)
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline) {
+                    price
+                    currency
+                }
+                VStack(alignment: .leading) {
+                    price
+                    currency
+                }
             }
-            .padding(.top, 5)
 
-            if !product.installmentsText.isEmpty {
-                Text(product.installmentsText)
-                    .font(.system(size: 15))
-                    .foregroundColor(Colors.green)
+            if let installments = product.installmentsText {
+                Text(installments)
+                    .font(.subheadline)
+                    .foregroundStyle(Color.priceGreen)
             }
 
             Text(product.shippingText)
-                .font(.system(size: 14))
-                .padding(.top, 5)
-                .foregroundColor(Colors.green)
+                .font(.footnote)
+                .foregroundStyle(Color.priceGreen)
         }
+    }
+
+    private var price: some View {
+        Text(product.priceText)
+            .font(.title)
+    }
+
+    private var currency: some View {
+        Text(product.price.currencyCode)
+            .font(.subheadline)
+            .foregroundStyle(Color.priceGreen)
     }
 }
 
-struct ProductRow_Previews: PreviewProvider {
-    static var previews: some View {
-        ProductRow(product: Product(id: "1",
-                                    title: "Portátil 14 pulgadas 8 GB RAM 256 GB SSD",
-                                    price: Money(amount: 1_899_900, currencyCode: "COP"),
-                                    thumbnailURL: nil,
-                                    installments: .init(quantity: 12, amount: Money(amount: 158_325, currencyCode: "COP")),
-                                    hasFreeShipping: true))
+#Preview("Light") {
+    ProductRow(product: .preview)
+        .padding()
+}
+
+#Preview("Dark") {
+    ProductRow(product: .preview)
+        .padding()
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Accessibility text size") {
+    ScrollView {
+        ProductRow(product: .preview)
             .padding()
     }
+    .dynamicTypeSize(.accessibility3)
 }
