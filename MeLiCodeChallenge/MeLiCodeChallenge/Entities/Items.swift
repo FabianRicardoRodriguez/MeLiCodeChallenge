@@ -2,17 +2,10 @@
 //  Items.swift
 //  MeLiCodeChallenge
 //
-//  Created by Fabián Ricardo Rodríguez Avellaneda on 6/06/21.
-//
 
 import Foundation
 
-struct Items: Codable {
-    enum CodingKeys : String, CodingKey {
-        case siteId = "site_id"
-        case results
-    }
-    
+/// The answer of the search endpoint.
+struct Items: Decodable, Equatable, Sendable {
     let results: [Item]
-    let siteId: String
 }

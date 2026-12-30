@@ -2,21 +2,13 @@
 //  Installments.swift
 //  MeLiCodeChallenge
 //
-//  Created by Fabián Ricardo Rodríguez Avellaneda on 2/06/21.
-//
 
 import Foundation
 
-struct Installments: Codable {
-    enum CodingKeys : String, CodingKey {
-        case currencyId = "currency_id"
-        case quantity
-        case amount
-        case rate
-    }
-
+// JSON keys are converted from snake_case by the decoder (`currency_id` -> `currencyId`).
+struct Installments: Decodable, Equatable, Sendable {
     let quantity: Int
-    let amount: Float
-    let rate: Float
-    let currencyId: String
+    let amount: Decimal
+    let rate: Decimal?
+    let currencyId: String?
 }

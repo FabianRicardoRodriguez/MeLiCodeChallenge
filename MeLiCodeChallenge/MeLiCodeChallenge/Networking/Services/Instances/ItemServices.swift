@@ -1,59 +1,25 @@
 //
-//  ItemService.swift
+//  ItemServices.swift
 //  MeLiCodeChallenge
-//
-//  Created by Fabián Ricardo Rodríguez Avellaneda on 2/06/21.
 //
 
 import Foundation
 
-struct ItemServices {
-    // MARK: Properties
-    let servicesManager: ServicesManagerProtocol
-    typealias ItemsResponse = Result<[Item], NetworkingError>
-    
-    // MARK: Initializers
-    init(servicesManager: ServicesManagerProtocol) {
-        self.servicesManager = servicesManager
-    }
-}
+struct ItemServices: ItemServicesProtocol {
 
-// MARK: CategoryServiceProtocol
+    let client: HTTPClient
 
-extension ItemServices: ItemServicesProtocol {
-    func getItems(fromSite site: String, byQuery query: String,
-                  handler: @escaping (Result<[Item], NetworkingError>)-> Void) {
-        servicesManager.fetch(ApiUrlRequestBuilder.items(bySite: site, query: query)) { (result: Result<Items, NetworkingError>) in
-            switch result {
-            case .success(let items):
-                handler(.success(items.results))
-            case .failure(let error):
-                handler(.failure(error))
-            }
-        }
+    func getItems(fromSite site: String, byQuery query: String) async throws(APIError) -> [Item] {
+        let items: Items = try await client.get(.search(site: site, query: query))
+        return items.results
     }
 
-    func getItemDetail(id: String,
-                       handler: @escaping (Result<ItemDetail, NetworkingError>) -> Void) {
-        servicesManager.fetch(ApiUrlRequestBuilder.itemDetail(id: id)) { (result: Result<ItemDetail, NetworkingError>) in
-            switch result {
-            case .success(let itemDetail):
-                handler(.success(itemDetail))
-            case .failure(let error):
-                handler(.failure(error))
-            }
-        }
+    func getItems(fromSite site: String, byCategory categoryId: String) async throws(APIError) -> [Item] {
+        let items: Items = try await client.get(.categoryItems(site: site, categoryID: categoryId))
+        return items.results
     }
-    
-    func getItems(fromSite site: String, byCategory categoryId: String,
-                  handler: @escaping (Result<[Item], NetworkingError>) -> Void) {
-        servicesManager.fetch(ApiUrlRequestBuilder.itemsByCategory(categoryId: categoryId, site: site)) { (result: Result<Items, NetworkingError>) in
-            switch result {
-            case .success(let items):
-                handler(.success(items.results))
-            case .failure(let error):
-                handler(.failure(error))
-            }
-        }
+
+    func getItemDetail(id: String) async throws(APIError) -> ItemDetail {
+        try await client.get(.item(id: id))
     }
 }

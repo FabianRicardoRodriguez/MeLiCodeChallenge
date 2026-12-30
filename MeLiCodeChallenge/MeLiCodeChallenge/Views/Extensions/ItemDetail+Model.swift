@@ -12,10 +12,10 @@ extension ItemDetail {
         return ProductDetailModel(id: id,
                                   title: title,
                                   price: price.currencyFormat(),
-                                  currency: currency,
+                                  currency: currencyId,
                                   pictures: pictures.map({ $0.model }),
-                                  warranty: warranty,
-                                  shippingMode: shipping.freeShipping ? "Free shipping" : "")
+                                  warranty: warranty ?? "",
+                                  shippingMode: shipping?.freeShipping == true ? Constants.Products.Localizable.shippingFree : "")
     }
     
     func productShippingFormatted(_ isFreeShipping: Bool) -> String {

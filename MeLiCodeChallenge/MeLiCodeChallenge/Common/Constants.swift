@@ -8,13 +8,6 @@
 import Foundation
 
 struct Constants{
-    struct Error {
-        static let urlError = "URL error"
-        static let parsingError = "Parsing"
-        static let serviceRequest = "Service Request"
-        static let serviceResponse = "Service Response"
-    }
-    
     struct Categories {
         // Localizable value
         struct Localizable {
