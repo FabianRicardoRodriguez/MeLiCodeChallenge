@@ -37,8 +37,6 @@ struct RootView: View {
     }
 }
 
-struct RootView_Previews: PreviewProvider {
-    static var previews: some View {
-        RootView(repository: SampleCatalogRepository(), showsSampleDataNotice: true)
-    }
+#Preview {
+    RootView(repository: SampleCatalogRepository(), showsSampleDataNotice: true)
 }

@@ -13,18 +13,22 @@ struct ErrorStateView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label(Constants.Categories.Localizable.alertErrorDescription, systemImage: "wifi.exclamationmark")
+            Label("Something went wrong", systemImage: "wifi.exclamationmark")
         } description: {
             Text(error.localizedDescription)
         } actions: {
             Button("Try again", action: retry)
                 .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("retry")
         }
     }
 }
 
-struct ErrorStateView_Previews: PreviewProvider {
-    static var previews: some View {
-        ErrorStateView(error: .http(status: 403), retry: {})
-    }
+#Preview("Server error") {
+    ErrorStateView(error: .http(status: 403), retry: {})
+}
+
+#Preview("Offline, dark") {
+    ErrorStateView(error: .transport(.notConnectedToInternet), retry: {})
+        .preferredColorScheme(.dark)
 }

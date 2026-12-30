@@ -26,11 +26,8 @@ struct ProductListView: View {
     }
 }
 
-struct ProductListView_Previews: PreviewProvider {
-    static var previews: some View {
-        NavigationStack {
-            ProductListView(category: Category(id: "MCO1648", name: "Computación", pictureURL: nil),
-                            repository: SampleCatalogRepository())
-        }
+#Preview {
+    NavigationStack {
+        ProductListView(category: .preview, repository: SampleCatalogRepository())
     }
 }

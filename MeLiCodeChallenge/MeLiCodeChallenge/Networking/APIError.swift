@@ -23,18 +23,19 @@ enum APIError: Error, Equatable, Sendable {
 }
 
 extension APIError: LocalizedError {
+    /// What the error screen tells the user.
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "The request address is not valid."
+            String(localized: "The request address is not valid.")
         case .transport:
-            return "The server could not be reached. Check your connection and try again."
+            String(localized: "The server could not be reached. Check your connection and try again.")
         case .http(let status):
-            return "The server answered with an error (\(status))."
+            String(localized: "The server answered with an error (\(status)).")
         case .decoding:
-            return "The server answer could not be read."
+            String(localized: "The server answer could not be read.")
         case .cancelled:
-            return "The request was cancelled."
+            String(localized: "The request was cancelled.")
         }
     }
 }

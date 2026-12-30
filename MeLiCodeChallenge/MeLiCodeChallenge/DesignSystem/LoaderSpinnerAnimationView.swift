@@ -8,32 +8,36 @@
 import SwiftUI
 
 /// A spinning arc with a "Loading" caption, shown while the product detail loads.
+/// With Reduce Motion on, the system progress indicator replaces the arc.
 struct LoaderSpinnerAnimationView: View {
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isSpinning = false
 
     var body: some View {
         VStack {
-            Circle()
-                .trim(from: 0.0, to: 0.65)
-                .stroke(Colors.blue, style: StrokeStyle(lineWidth: 5.0, lineCap: .round))
-                .frame(width: 80, height: 80)
-                .rotationEffect(.degrees(isSpinning ? 360 : 0))
-                // A repeating SwiftUI animation replaces the Timer that changed the angle
-                // from a closure outside the main actor.
-                .animation(.linear(duration: 1).repeatForever(autoreverses: false), value: isSpinning)
-                .onAppear {
-                    isSpinning = true
-                }
+            if reduceMotion {
+                ProgressView()
+                    .controlSize(.large)
+            } else {
+                Circle()
+                    .trim(from: 0.0, to: 0.65)
+                    .stroke(Color.brandBlue, style: StrokeStyle(lineWidth: 5.0, lineCap: .round))
+                    .frame(width: 80, height: 80)
+                    .rotationEffect(.degrees(isSpinning ? 360 : 0))
+                    .animation(.linear(duration: 1).repeatForever(autoreverses: false), value: isSpinning)
+                    .onAppear {
+                        isSpinning = true
+                    }
+            }
 
-            Text("Loading ...")
+            Text("Loading…")
                 .padding()
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
-struct LoaderView_Previews: PreviewProvider {
-    static var previews: some View {
-        LoaderSpinnerAnimationView()
-    }
+#Preview {
+    LoaderSpinnerAnimationView()
 }
