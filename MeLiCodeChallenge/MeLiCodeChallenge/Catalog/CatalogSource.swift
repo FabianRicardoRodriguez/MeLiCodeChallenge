@@ -32,7 +32,4 @@ enum CatalogSource: String, Sendable {
             return RemoteCatalogRepository()
         }
     }
-
-    /// The repository of the running app.
-    static let current: any CatalogRepository = CatalogSource().makeRepository()
 }

@@ -2,44 +2,48 @@
 //  SearchBarView.swift
 //  MeLiCodeChallenge
 //
-//  Created by Fabián Ricardo Rodríguez Avellaneda on 19/06/21.
+//  Created by Fabián Ricardo Rodríguez Avellaneda on 22/06/21.
 //
 
-import Foundation
 import SwiftUI
+import UIKit
 
 struct SearchBarView: UIViewRepresentable {
 
     //MARK: - Binding
     @Binding var text: String
-    @Binding var searchByProduct: Bool
+    /// Called when the user taps the keyboard's search button.
+    let onSubmit: () -> Void
+    /// Called when the user taps Cancel.
+    let onCancel: () -> Void
 
     //MARK: - Required by UIViewRepresentable
-    func makeUIView(context: UIViewRepresentableContext<SearchBarView>) -> UISearchBar {
+    func makeUIView(context: Context) -> UISearchBar {
         let searchBar = UISearchBar(frame: .zero)
         searchBar.delegate = context.coordinator
-        
+
         searchBar.placeholder = "Search"
         searchBar.autocapitalizationType = .none
         searchBar.searchBarStyle = .minimal
         searchBar.searchTextField.backgroundColor = .white
-        
+
         return searchBar
     }
 
-    func updateUIView(_ uiView: UISearchBar, context: UIViewRepresentableContext<SearchBarView>) {
+    func updateUIView(_ uiView: UISearchBar, context: Context) {
+        context.coordinator.searchBarView = self
         uiView.text = text
     }
 
-    func makeCoordinator() -> SearchBarView.Coordinator {
+    func makeCoordinator() -> Coordinator {
         return Coordinator(searchBarView: self)
     }
-    
+
     //MARK: - Coordinator
     //Coordinator class Allows the view to implement the UIKit delegates
     class Coordinator: NSObject, UISearchBarDelegate {
 
-        let searchBarView: SearchBarView
+        var searchBarView: SearchBarView
 
         init(searchBarView: SearchBarView) {
             self.searchBarView = searchBarView
@@ -48,30 +52,22 @@ struct SearchBarView: UIViewRepresentable {
         func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
             searchBarView.text = searchText
         }
-        
+
         func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
             searchBar.resignFirstResponder()
             searchBarView.text = searchBar.text ?? ""
-            searchBarView.searchByProduct = true
+            searchBarView.onSubmit()
         }
-        
+
         func searchBarTextDidBeginEditing(_ searchBar: UISearchBar) {
             searchBar.showsCancelButton = true
         }
-        
+
         func searchBarCancelButtonClicked(_ searchBar: UISearchBar) {
             searchBar.showsCancelButton = false
-            searchBar.text = ""
             searchBar.resignFirstResponder()
+            // Before, Cancel only emptied the bar and the old results stayed on screen.
+            searchBarView.onCancel()
         }
-    }
-}
-
-struct SearchBarView_Previews: PreviewProvider {
-    @State static var text = ""
-    @State static var shouldSearchForPruduct = false
-
-    static var previews: some View {
-        SearchBarView(text: $text, searchByProduct: $shouldSearchForPruduct)
     }
 }
