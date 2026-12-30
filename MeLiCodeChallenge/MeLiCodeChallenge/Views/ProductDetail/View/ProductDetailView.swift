@@ -44,23 +44,23 @@ struct ProductDetailView: View {
                                 .font(.title)
                                 .padding(.top, 10)
                             HStack {
-                                Text(productDetailViewObservableObject.productDetail.price)
+                                Text(productDetailViewObservableObject.productDetail.priceText)
                                     .font(.title)
                                     .padding(.top, 15)
-                                Text(productDetailViewObservableObject.productDetail.currency)
+                                Text(productDetailViewObservableObject.productDetail.price.currencyCode)
                                     .font(.system(size: 14))
                                     .padding(.top, 5)
                                     .foregroundColor(Colors.green)
                             }
                             
-                            Text(productDetailViewObservableObject.productDetail.warranty)
+                            Text(productDetailViewObservableObject.productDetail.warranty ?? "")
                                 .foregroundColor(Colors.darkGray)
                                 .padding(.top, 5)
                             
                             HStack {
                                 Image(systemName: "car")
                                     .foregroundColor(Colors.green)
-                                Text(productDetailViewObservableObject.productDetail.shippingMode)
+                                Text(productDetailViewObservableObject.productDetail.shippingText)
                                     .foregroundColor(Colors.green)
                             }
                             .padding(.top, 20)

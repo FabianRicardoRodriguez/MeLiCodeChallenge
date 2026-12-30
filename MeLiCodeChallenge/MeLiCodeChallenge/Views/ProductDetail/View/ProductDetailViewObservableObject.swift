@@ -8,16 +8,16 @@
 import Foundation
 import SwiftUI
 
+@MainActor
 class ProductDetailViewObservableObject: ObservableObject {
     
     //MARK: - Published Variables
-    @Published var productDetail = ProductDetailModel(id: "",
-                                                      title: "",
-                                                      price: "",
-                                                      currency: "",
-                                                      pictures: [PictureModel](),
-                                                      warranty: "",
-                                                      shippingMode: "")
+    @Published var productDetail = ProductDetail(id: "",
+                                                 title: "",
+                                                 price: Money(amount: 0, currencyCode: Site.colombiaCurrency),
+                                                 pictures: [],
+                                                 warranty: nil,
+                                                 hasFreeShipping: false)
     @Published var isLoading: Bool = true
     @Published var showError: Bool = false
     
@@ -43,7 +43,7 @@ class ProductDetailViewObservableObject: ObservableObject {
 //MARK: ProductDetailViewProtocol
 
 extension ProductDetailViewObservableObject: ProductDetailViewProtocol {
-    func refreshProductDetail(data: ProductDetailModel) {
+    func refreshProductDetail(data: ProductDetail) {
         productDetail = data
     }
     

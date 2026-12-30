@@ -19,9 +19,9 @@ class CategoryItemObservableObject: ObservableObject {
     @Published var name: String = ""
     
     //MARK: - Constructor
-    init(category: CategoryModel) {
+    init(category: Category) {
         self.name = category.name
-        self.url = category.picture.flatMap { URL(secure: $0) }
+        self.url = category.pictureURL
         getCategoryItemHeight()
     }
 
