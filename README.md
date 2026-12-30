@@ -36,7 +36,7 @@ So that every screen still works, **the app reads sample data bundled with it by
 ## Run it
 
 ```bash
-git clone https://github.com/FlyRicardo/MeLiCodeChallenge.git
+git clone https://github.com/FabianRicardoRodriguez/MeLiCodeChallenge.git
 open MeLiCodeChallenge/MeLiCodeChallenge/MeLiCodeChallenge.xcodeproj
 ```
 
