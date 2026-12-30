@@ -6,11 +6,11 @@
 import SwiftUI
 
 /// A list of products in any load state: placeholders, rows, an empty message, or an error with retry.
+/// A row navigates to `Route.product`.
 struct ProductResultsView: View {
 
     let state: LoadState<[Product]>
     let retry: () -> Void
-    let onSelect: (Product) -> Void
 
     var body: some View {
         switch state {
@@ -18,18 +18,16 @@ struct ProductResultsView: View {
             LoadingListView()
         case .loaded(let products):
             ScrollView {
-                LazyVStack {
+                LazyVStack(spacing: 20) {
                     ForEach(products) { product in
-                        ProductRow(product: product)
-                            .onTapGesture {
-                                onSelect(product)
-                            }
-                            .frame(height: 180)
-                            .padding()
+                        NavigationLink(value: Route.product(product.id)) {
+                            ProductRow(product: product)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
+                .padding()
             }
-            .padding(.bottom, 1)
         case .empty:
             ContentUnavailableView("No products found", systemImage: "magnifyingglass")
         case .failed(let error):

@@ -7,22 +7,27 @@ import SwiftUI
 
 struct HomeView: View {
 
-    let viewModel: HomeViewModel
-    let onSelectCategory: (Category) -> Void
-    let onSelectProduct: (Product) -> Void
+    @State private var viewModel: HomeViewModel
+    private let showsSampleDataNotice: Bool
+
+    init(repository: any CatalogRepository, showsSampleDataNotice: Bool = false) {
+        _viewModel = State(initialValue: HomeViewModel(repository: repository))
+        self.showsSampleDataNotice = showsSampleDataNotice
+    }
 
     var body: some View {
-        VStack {
-            SearchHeaderView(search: viewModel.search)
-
+        Group {
             if let results = viewModel.search.results {
-                ProductResultsView(state: results,
-                                   retry: { viewModel.search.submit() },
-                                   onSelect: onSelectProduct)
+                ProductResultsView(state: results) {
+                    viewModel.search.submit()
+                }
             } else {
                 categories
             }
         }
+        .navigationTitle(Constants.Categories.Localizable.title)
+        .brandNavigationBar()
+        .productSearch(viewModel.search)
         .task {
             await viewModel.loadCategoriesIfNeeded()
         }
@@ -36,17 +41,18 @@ struct HomeView: View {
         case .loaded(let categories):
             ScrollView {
                 LazyVStack(spacing: 25) {
+                    if showsSampleDataNotice {
+                        SampleDataNotice()
+                    }
                     ForEach(categories) { category in
-                        CategoryCard(category: category)
-                            .onTapGesture {
-                                onSelectCategory(category)
-                            }
+                        NavigationLink(value: Route.category(category)) {
+                            CategoryCard(category: category)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
-                .padding(.horizontal, 25)
-                .padding(.bottom, 25)
+                .padding(25)
             }
-            .padding(.bottom, 1)
         case .empty:
             ContentUnavailableView("No categories", systemImage: "square.grid.2x2")
         case .failed(let error):
@@ -57,10 +63,20 @@ struct HomeView: View {
     }
 }
 
+/// Tells the user that the catalog on screen is bundled sample data.
+private struct SampleDataNotice: View {
+    var body: some View {
+        Label("Sample data. The public API now needs an access token.", systemImage: "shippingbox")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct HomeView_Previews: PreviewProvider {
     static var previews: some View {
-        HomeView(viewModel: HomeViewModel(repository: SampleCatalogRepository()),
-                 onSelectCategory: { _ in },
-                 onSelectProduct: { _ in })
+        NavigationStack {
+            HomeView(repository: SampleCatalogRepository(), showsSampleDataNotice: true)
+        }
     }
 }

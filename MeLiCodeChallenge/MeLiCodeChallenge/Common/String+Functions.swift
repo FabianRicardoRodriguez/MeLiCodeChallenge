@@ -9,8 +9,7 @@ import Foundation
 
 extension String {
 
-    public func localized(inContext context: Any, withComment comment: String = "") -> String {
-        let bundle = Bundle(for: type(of: context as AnyObject))
+    func localized(inContext bundle: Bundle, withComment comment: String = "") -> String {
         return NSLocalizedString(self, tableName: "Localizable", bundle: bundle, comment: comment)
     }
     
