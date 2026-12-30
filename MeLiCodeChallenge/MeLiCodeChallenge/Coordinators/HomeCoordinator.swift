@@ -8,6 +8,7 @@
 import SwiftUI
 import os.log
 
+@MainActor
 class HomeCoordinator {
     var navigationController: UINavigationController
     

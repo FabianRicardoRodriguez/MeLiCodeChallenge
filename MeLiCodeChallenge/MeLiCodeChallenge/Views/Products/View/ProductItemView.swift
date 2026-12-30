@@ -26,7 +26,7 @@ struct ProductItemView: View {
                     HStack {
                         VStack {
                             // Thumbnail
-                            RemoteImage(url: productItemObservableObject.product.thumbnailUrl)
+                            RemoteImage(url: productItemObservableObject.product.thumbnailURL)
                                 .frame(width: 100, height: 100, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
                                 
                                 .aspectRatio(contentMode: .fit)
@@ -51,13 +51,12 @@ struct ProductItemView: View {
 
 struct ProductItemView_Previews: PreviewProvider {
 
-    static let productModel = ProductModel(id: "1",
-                                           title: "Portatil Lenovo Amd Athon Gold 4gb 128 gb Ssd W10 Pro 14' Hd",
-                                           price: "300.000",
-                                           thumbnailUrl: URL(string:""),
-                                           currency: "COP",
-                                           installment: "",
-                                           shippingCost: "Free")
+    static let productModel = Product(id: "1",
+                                              title: "Portatil Lenovo Amd Athon Gold 4gb 128 gb Ssd W10 Pro 14' Hd",
+                                              price: Money(amount: 300_000, currencyCode: "COP"),
+                                              thumbnailURL: nil,
+                                              installments: nil,
+                                              hasFreeShipping: true)
     static let productItemObservableObject = ProductItemObservableObject(product: productModel)
     
     static var previews: some View {

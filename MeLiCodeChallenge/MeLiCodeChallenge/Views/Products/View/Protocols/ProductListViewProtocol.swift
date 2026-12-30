@@ -7,8 +7,9 @@
 
 import Foundation
 
+@MainActor
 protocol ProductListViewProtocol {
-    func refreshProductsCards(data: [ProductModel])
+    func refreshProductsCards(data: [Product])
     
     var showErrorObservable: Bool { get set }
 

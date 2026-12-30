@@ -20,7 +20,7 @@ struct HTTPClientTests {
         let body = Data(#"{"id":"MCO1747","name":"Accesorios para Vehículos","picture":"https://example.com/p.png"}"#.utf8)
         let (client, baseURL) = makeClient(.init(body: body))
 
-        let category: Category = try await client.get(.category(id: "MCO1747"))
+        let category: CategoryDTO = try await client.get(.category(id: "MCO1747"))
 
         #expect(category.id == "MCO1747")
         #expect(category.name == "Accesorios para Vehículos")
@@ -33,7 +33,7 @@ struct HTTPClientTests {
         let (client, _) = makeClient(.init(status: status, body: Data(#"{"message":"forbidden"}"#.utf8)))
 
         await #expect(throws: APIError.http(status: status)) {
-            let _: Category = try await client.get(.category(id: "MCO1747"))
+            let _: CategoryDTO = try await client.get(.category(id: "MCO1747"))
         }
     }
 
@@ -42,7 +42,7 @@ struct HTTPClientTests {
         let (client, _) = makeClient(.init(body: Data(#"{"unexpected":true}"#.utf8)))
 
         do throws(APIError) {
-            let _: Category = try await client.get(.category(id: "MCO1747"))
+            let _: CategoryDTO = try await client.get(.category(id: "MCO1747"))
             Issue.record("Expected a decoding error")
         } catch {
             guard case .decoding = error else {
@@ -57,7 +57,7 @@ struct HTTPClientTests {
         let (client, _) = makeClient(.init(error: URLError(.notConnectedToInternet)))
 
         await #expect(throws: APIError.transport(.notConnectedToInternet)) {
-            let _: Category = try await client.get(.category(id: "MCO1747"))
+            let _: CategoryDTO = try await client.get(.category(id: "MCO1747"))
         }
     }
 
@@ -66,7 +66,7 @@ struct HTTPClientTests {
         let (client, _) = makeClient(.init(error: URLError(.cancelled)))
 
         await #expect(throws: APIError.cancelled) {
-            let _: Category = try await client.get(.category(id: "MCO1747"))
+            let _: CategoryDTO = try await client.get(.category(id: "MCO1747"))
         }
     }
 }

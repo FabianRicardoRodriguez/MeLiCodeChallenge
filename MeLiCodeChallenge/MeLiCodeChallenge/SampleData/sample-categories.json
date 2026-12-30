@@ -1,0 +1,67 @@
+[
+  {
+    "id": "MCO1747",
+    "name": "Accesorios para Vehículos",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/4466939b-f467-489c-8bf6-6fe4ff032e82.png"
+  },
+  {
+    "id": "MCO1648",
+    "name": "Computación",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/f96f9ecc-dfe6-4cf9-a270-4c0cee23f868.png"
+  },
+  {
+    "id": "MCO1051",
+    "name": "Celulares y Teléfonos",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/b1449164-fb25-439b-bbb2-31ebde52591f.png"
+  },
+  {
+    "id": "MCO1000",
+    "name": "Electrónica, Audio y Video",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/943ec641-717e-49cb-8a34-2f40ba367f5a.png"
+  },
+  {
+    "id": "MCO1574",
+    "name": "Hogar y Muebles",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/33f6819e-2f35-4344-8423-0c1abce5c0ad.png"
+  },
+  {
+    "id": "MCO1276",
+    "name": "Deportes y Fitness",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/b39de702-b427-4c05-b659-c6db6b87b53f.png"
+  },
+  {
+    "id": "MCO1132",
+    "name": "Juegos y Juguetes",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/252f33d2-dae8-4eaf-a903-a41f02c504b4.png"
+  },
+  {
+    "id": "MCO1144",
+    "name": "Consolas y Videojuegos",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/cdbc6972-3c03-486b-9185-76d396287781.png"
+  },
+  {
+    "id": "MCO1430",
+    "name": "Ropa y Accesorios",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/eb722172-7d47-4a40-a65e-dab06e4f8ee6.png"
+  },
+  {
+    "id": "MCO5726",
+    "name": "Electrodomésticos",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/104bbc6d-bf5c-4e84-8e17-93b8e6d16553.png"
+  },
+  {
+    "id": "MCO1039",
+    "name": "Cámaras y Accesorios",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/9a56d785-c169-4040-b0e3-599f2e669d83.png"
+  },
+  {
+    "id": "MCO3025",
+    "name": "Libros, Revistas y Comics",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/08fef13e-9eda-47ae-b56c-ee7bcc8ac762.png"
+  },
+  {
+    "id": "MCO1246",
+    "name": "Belleza y Cuidado Personal",
+    "picture": "https://http2.mlstatic.com/storage/categories-api/images/d1c445e9-f3bb-49e8-8cd3-3cfa81e57cf9.png"
+  }
+]

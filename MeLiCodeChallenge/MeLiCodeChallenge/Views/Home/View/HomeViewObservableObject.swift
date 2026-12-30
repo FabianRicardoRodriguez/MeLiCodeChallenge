@@ -9,11 +9,12 @@ import Foundation
 import SwiftUI
 import os.log
 
+@MainActor
 class HomeViewObservableObject: ObservableObject {
     
     //MARK: Publised Variables
-    @Published var categories: [CategoryModel] = []
-    @Published var products: [ProductModel] = []
+    @Published var categories: [Category] = []
+    @Published var products: [Product] = []
     @Published var isLoading: Bool = true
     @Published var showError: Bool = false
     
@@ -62,11 +63,11 @@ extension HomeViewObservableObject: HomeViewProtocol {
         }
     }
 
-    func refreshCategoriesCards(data: [CategoryModel]) {
+    func refreshCategoriesCards(data: [Category]) {
         categories = data
     }
     
-    func refreshProductsCards(data: [ProductModel]) {
+    func refreshProductsCards(data: [Product]) {
         products = data
     }
 }

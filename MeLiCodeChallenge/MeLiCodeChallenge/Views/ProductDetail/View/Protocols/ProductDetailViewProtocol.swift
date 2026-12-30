@@ -7,9 +7,10 @@
 
 import Foundation
 
+@MainActor
 protocol ProductDetailViewProtocol {
     
-    func refreshProductDetail(data: ProductDetailModel)
+    func refreshProductDetail(data: ProductDetail)
     
     var showErrorObservable: Bool { get set }
 

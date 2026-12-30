@@ -10,9 +10,9 @@ import Foundation
 class ProductItemObservableObject: ObservableObject {
     
     //MARK: Publised Variables
-    @Published var product: ProductModel
+    @Published var product: Product
     
-    init(product: ProductModel) {
+    init(product: Product) {
         self.product = product
     }
 }

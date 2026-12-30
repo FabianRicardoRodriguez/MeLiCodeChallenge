@@ -8,11 +8,12 @@
 import Foundation
 
 // Functions that notifies changes to `Published` parameters within Observable Objects
+@MainActor
 protocol HomeViewProtocol {
     
-    func refreshCategoriesCards(data: [CategoryModel])
+    func refreshCategoriesCards(data: [Category])
     
-    func refreshProductsCards(data: [ProductModel])
+    func refreshProductsCards(data: [Product])
     
     var showErrorObservable: Bool { get set }
 

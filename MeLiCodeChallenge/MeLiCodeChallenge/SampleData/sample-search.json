@@ -1,0 +1,527 @@
+{
+  "site_id": "MCO",
+  "results": [
+    {
+      "id": "MCO900137",
+      "title": "Casco integral para moto certificado talla M",
+      "category_id": "MCO1747",
+      "price": 189900,
+      "currency_id": "COP",
+      "available_quantity": 3,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/4466939b-f467-489c-8bf6-6fe4ff032e82.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 6,
+        "amount": 31650.0,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900174",
+      "title": "Forros para asientos de carro juego completo",
+      "category_id": "MCO1747",
+      "price": 129900,
+      "currency_id": "COP",
+      "available_quantity": 4,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/4466939b-f467-489c-8bf6-6fe4ff032e82.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO900211",
+      "title": "Portabicicletas de techo en aluminio",
+      "category_id": "MCO1747",
+      "price": 349900,
+      "currency_id": "COP",
+      "available_quantity": 5,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/4466939b-f467-489c-8bf6-6fe4ff032e82.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 29158.33,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900248",
+      "title": "Portátil 14 pulgadas 8 GB RAM 256 GB SSD",
+      "category_id": "MCO1648",
+      "price": 1899900,
+      "currency_id": "COP",
+      "available_quantity": 6,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/f96f9ecc-dfe6-4cf9-a270-4c0cee23f868.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 158325.0,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900285",
+      "title": "Teclado mecánico retroiluminado en español",
+      "category_id": "MCO1648",
+      "price": 159900,
+      "currency_id": "COP",
+      "available_quantity": 7,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/f96f9ecc-dfe6-4cf9-a270-4c0cee23f868.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 3,
+        "amount": 53300.0,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900322",
+      "title": "Monitor 24 pulgadas Full HD 75 Hz",
+      "category_id": "MCO1648",
+      "price": 529900,
+      "currency_id": "COP",
+      "available_quantity": 8,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/f96f9ecc-dfe6-4cf9-a270-4c0cee23f868.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 44158.33,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900359",
+      "title": "Celular 128 GB 6 GB RAM doble SIM negro",
+      "category_id": "MCO1051",
+      "price": 899900,
+      "currency_id": "COP",
+      "available_quantity": 9,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/b1449164-fb25-439b-bbb2-31ebde52591f.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 74991.67,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900396",
+      "title": "Cargador rápido USB-C 25 W con cable",
+      "category_id": "MCO1051",
+      "price": 49900,
+      "currency_id": "COP",
+      "available_quantity": 1,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/b1449164-fb25-439b-bbb2-31ebde52591f.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO900433",
+      "title": "Estuche antigolpes transparente con protector",
+      "category_id": "MCO1051",
+      "price": 24900.5,
+      "currency_id": "COP",
+      "available_quantity": 2,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/b1449164-fb25-439b-bbb2-31ebde52591f.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO900470",
+      "title": "Audífonos inalámbricos con cancelación de ruido",
+      "category_id": "MCO1000",
+      "price": 219900,
+      "currency_id": "COP",
+      "available_quantity": 3,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/943ec641-717e-49cb-8a34-2f40ba367f5a.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 6,
+        "amount": 36650.0,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900507",
+      "title": "Televisor 50 pulgadas 4K UHD Smart TV",
+      "category_id": "MCO1000",
+      "price": 1649900,
+      "currency_id": "COP",
+      "available_quantity": 4,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/943ec641-717e-49cb-8a34-2f40ba367f5a.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 137491.67,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900544",
+      "title": "Parlante portátil resistente al agua",
+      "category_id": "MCO1000",
+      "price": 139900,
+      "currency_id": "COP",
+      "available_quantity": 5,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/943ec641-717e-49cb-8a34-2f40ba367f5a.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 3,
+        "amount": 46633.33,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900581",
+      "title": "Silla ergonómica de oficina con apoyo lumbar",
+      "category_id": "MCO1574",
+      "price": 459900,
+      "currency_id": "COP",
+      "available_quantity": 6,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/33f6819e-2f35-4344-8423-0c1abce5c0ad.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 38325.0,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900618",
+      "title": "Juego de sábanas doble 144 hilos",
+      "category_id": "MCO1574",
+      "price": 89900,
+      "currency_id": "COP",
+      "available_quantity": 7,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/33f6819e-2f35-4344-8423-0c1abce5c0ad.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO900655",
+      "title": "Lámpara de escritorio LED recargable",
+      "category_id": "MCO1574",
+      "price": 59900,
+      "currency_id": "COP",
+      "available_quantity": 8,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/33f6819e-2f35-4344-8423-0c1abce5c0ad.png",
+      "shipping": {
+        "free_shipping": true
+      }
+    },
+    {
+      "id": "MCO900692",
+      "title": "Bicicleta de montaña rin 29 de 21 velocidades",
+      "category_id": "MCO1276",
+      "price": 1249900,
+      "currency_id": "COP",
+      "available_quantity": 9,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/b39de702-b427-4c05-b659-c6db6b87b53f.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 104158.33,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900729",
+      "title": "Par de mancuernas ajustables de 10 kg",
+      "category_id": "MCO1276",
+      "price": 179900,
+      "currency_id": "COP",
+      "available_quantity": 1,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/b39de702-b427-4c05-b659-c6db6b87b53f.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 6,
+        "amount": 29983.33,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900766",
+      "title": "Tapete de yoga antideslizante de 6 mm",
+      "category_id": "MCO1276",
+      "price": 54900,
+      "currency_id": "COP",
+      "available_quantity": 2,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/b39de702-b427-4c05-b659-c6db6b87b53f.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO900803",
+      "title": "Bloques de construcción de 500 piezas",
+      "category_id": "MCO1132",
+      "price": 119900,
+      "currency_id": "COP",
+      "available_quantity": 3,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/252f33d2-dae8-4eaf-a903-a41f02c504b4.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 3,
+        "amount": 39966.67,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900840",
+      "title": "Rompecabezas de 1000 piezas paisaje",
+      "category_id": "MCO1132",
+      "price": 45900,
+      "currency_id": "COP",
+      "available_quantity": 4,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/252f33d2-dae8-4eaf-a903-a41f02c504b4.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO900877",
+      "title": "Control inalámbrico para consola color negro",
+      "category_id": "MCO1144",
+      "price": 269900,
+      "currency_id": "COP",
+      "available_quantity": 5,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/cdbc6972-3c03-486b-9185-76d396287781.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 6,
+        "amount": 44983.33,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900914",
+      "title": "Silla gamer reclinable con cojines",
+      "category_id": "MCO1144",
+      "price": 699900,
+      "currency_id": "COP",
+      "available_quantity": 6,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/cdbc6972-3c03-486b-9185-76d396287781.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 58325.0,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900951",
+      "title": "Chaqueta impermeable para hombre talla L",
+      "category_id": "MCO1430",
+      "price": 149900,
+      "currency_id": "COP",
+      "available_quantity": 7,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/eb722172-7d47-4a40-a65e-dab06e4f8ee6.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 3,
+        "amount": 49966.67,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO900988",
+      "title": "Tenis deportivos para correr talla 40",
+      "category_id": "MCO1430",
+      "price": 229900,
+      "currency_id": "COP",
+      "available_quantity": 8,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/eb722172-7d47-4a40-a65e-dab06e4f8ee6.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 6,
+        "amount": 38316.67,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO901025",
+      "title": "Morral urbano con compartimento para portátil",
+      "category_id": "MCO1430",
+      "price": 99900,
+      "currency_id": "COP",
+      "available_quantity": 9,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/eb722172-7d47-4a40-a65e-dab06e4f8ee6.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO901062",
+      "title": "Freidora de aire de 4 litros",
+      "category_id": "MCO5726",
+      "price": 329900,
+      "currency_id": "COP",
+      "available_quantity": 1,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/104bbc6d-bf5c-4e84-8e17-93b8e6d16553.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 27491.67,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO901099",
+      "title": "Licuadora de 600 W con vaso de vidrio",
+      "category_id": "MCO5726",
+      "price": 189900,
+      "currency_id": "COP",
+      "available_quantity": 2,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/104bbc6d-bf5c-4e84-8e17-93b8e6d16553.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 6,
+        "amount": 31650.0,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO901136",
+      "title": "Trípode de aluminio de 1,6 m con cabezal",
+      "category_id": "MCO1039",
+      "price": 79900,
+      "currency_id": "COP",
+      "available_quantity": 3,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/9a56d785-c169-4040-b0e3-599f2e669d83.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO901173",
+      "title": "Cámara de acción 4K sumergible",
+      "category_id": "MCO1039",
+      "price": 399900,
+      "currency_id": "COP",
+      "available_quantity": 4,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/9a56d785-c169-4040-b0e3-599f2e669d83.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 12,
+        "amount": 33325.0,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO901210",
+      "title": "Novela clásica latinoamericana tapa blanda",
+      "category_id": "MCO3025",
+      "price": 49900,
+      "currency_id": "COP",
+      "available_quantity": 5,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/08fef13e-9eda-47ae-b56c-ee7bcc8ac762.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    },
+    {
+      "id": "MCO901247",
+      "title": "Atlas ilustrado del mundo para niños",
+      "category_id": "MCO3025",
+      "price": 74900,
+      "currency_id": "COP",
+      "available_quantity": 6,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/08fef13e-9eda-47ae-b56c-ee7bcc8ac762.png",
+      "shipping": {
+        "free_shipping": true
+      }
+    },
+    {
+      "id": "MCO901284",
+      "title": "Secador de cabello iónico de 2000 W",
+      "category_id": "MCO1246",
+      "price": 139900,
+      "currency_id": "COP",
+      "available_quantity": 7,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/d1c445e9-f3bb-49e8-8cd3-3cfa81e57cf9.png",
+      "shipping": {
+        "free_shipping": true
+      },
+      "installments": {
+        "quantity": 3,
+        "amount": 46633.33,
+        "rate": 0,
+        "currency_id": "COP"
+      }
+    },
+    {
+      "id": "MCO901321",
+      "title": "Kit de cuidado facial de 4 pasos",
+      "category_id": "MCO1246",
+      "price": 89900,
+      "currency_id": "COP",
+      "available_quantity": 8,
+      "thumbnail": "https://http2.mlstatic.com/storage/categories-api/images/d1c445e9-f3bb-49e8-8cd3-3cfa81e57cf9.png",
+      "shipping": {
+        "free_shipping": false
+      }
+    }
+  ]
+}

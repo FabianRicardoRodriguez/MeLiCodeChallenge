@@ -6,7 +6,7 @@
 import Foundation
 
 /// The MercadoLibre API calls the app makes.
-enum Endpoint: Equatable, Sendable {
+enum Endpoint: Hashable, Sendable {
     /// The top-level categories of a site, for example `MCO`.
     case categories(site: String)
     /// One category, including its picture.
@@ -17,6 +17,7 @@ enum Endpoint: Equatable, Sendable {
     case categoryItems(site: String, categoryID: String)
     /// One item with its pictures.
     case item(id: String)
+
 
     private var path: String {
         switch self {

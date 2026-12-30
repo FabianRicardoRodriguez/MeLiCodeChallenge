@@ -8,10 +8,11 @@
 import Foundation
 import SwiftUI
 
+@MainActor
 class ProductListViewObservableObject : ObservableObject {
     
     //MARK: Publised Variables
-    @Published var products: [ProductModel] = []
+    @Published var products: [Product] = []
     @Published var isLoading: Bool = true
     @Published var showError: Bool = false
     
@@ -40,7 +41,7 @@ class ProductListViewObservableObject : ObservableObject {
 }
 
 extension ProductListViewObservableObject : ProductListViewProtocol {
-    func refreshProductsCards(data: [ProductModel]) {
+    func refreshProductsCards(data: [Product]) {
         products = data
     }
     

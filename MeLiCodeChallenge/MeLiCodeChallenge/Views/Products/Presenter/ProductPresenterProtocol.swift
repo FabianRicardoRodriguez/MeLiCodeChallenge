@@ -9,6 +9,7 @@ import Foundation
 
 /// Interface exposing actions that transform the product view actions into a product model action,
 /// as well as transforms the product models data into presentation values
+@MainActor
 protocol ProductPresenterProtocol {
     func loadProducts(byCategory categoryId: String)
     func loadProducts(byQuery query: String)
