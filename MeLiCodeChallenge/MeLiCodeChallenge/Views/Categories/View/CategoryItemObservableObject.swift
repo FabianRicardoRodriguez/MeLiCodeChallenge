@@ -14,14 +14,14 @@ class CategoryItemObservableObject: ObservableObject {
     //MARK: - Variables
 
     //MARK: Publised Variables
-    @Published var url: URL!
+    @Published var url: URL?
     @Published var itemHeight: CGFloat = 0
     @Published var name: String = ""
     
     //MARK: - Constructor
     init(category: CategoryModel) {
         self.name = category.name
-        self.url = URL(string: category.picture ?? "DefaultImage")
+        self.url = category.picture.flatMap { URL(secure: $0) }
         getCategoryItemHeight()
     }
 

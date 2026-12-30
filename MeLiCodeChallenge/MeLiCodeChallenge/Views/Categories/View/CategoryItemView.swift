@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Kingfisher
 
 struct CategoryItemView: View {
     
@@ -17,12 +16,7 @@ struct CategoryItemView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
-                KFImage(categoryItemObservableObject.url)
-                    .placeholder {
-                        // Placeholder while downloading
-                        Image("DefaultImage", bundle: nil)
-                    }
-                    .resizable()
+                RemoteImage(url: categoryItemObservableObject.url)
                     .frame(width: abs(geometry.size.width - 20), height: categoryItemObservableObject.itemHeight, alignment: /*@START_MENU_TOKEN@*/.center/*@END_MENU_TOKEN@*/)
                     .aspectRatio(contentMode: .fill)
                     .background(Colors.gray)
