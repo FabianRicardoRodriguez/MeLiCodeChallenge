@@ -10,7 +10,7 @@ import Foundation
 extension Picture {
     var model: PictureModel {
         return PictureModel(id: id,
-                            url: URL(string: url),
+                            url: URL(secure: secureUrl),
                             size: size,
                             maxSize: maxSize)
     }

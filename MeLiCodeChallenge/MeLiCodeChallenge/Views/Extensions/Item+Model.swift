@@ -12,7 +12,7 @@ extension Item {
         return ProductModel(id: id,
                             title: title,
                             price: price.currencyFormat(),
-                            thumbnailUrl: URL(string: thumbnail),
+                            thumbnailUrl: URL(secure: thumbnail),
                             currency: installments?.currencyId ?? "",
                             installment: installmentFormatted(installments),
                             shippingCost: productShippingFormatted(shipping?.freeShipping ?? false))
