@@ -1,28 +1,17 @@
 //
-//  ItemDetails.swift
+//  ItemDetail.swift
 //  MeLiCodeChallenge
-//
-//  Created by Fabián Ricardo Rodríguez Avellaneda on 3/06/21.
 //
 
 import Foundation
 
-struct ItemDetail: Codable {
-    enum CodingKeys : String, CodingKey {
-        case id
-        case title
-        case price
-        case currency = "currency_id"
-        case pictures = "pictures"
-        case shipping
-        case warranty
-    }
-    
+struct ItemDetail: Decodable, Equatable, Sendable {
     let id: String
     let title: String
-    let price: Float
-    let currency: String
+    let price: Decimal
+    let currencyId: String
     let pictures: [Picture]
-    let shipping: Shipping
-    let warranty: String
+    let shipping: Shipping?
+    /// The API sends `null` for items without a warranty.
+    let warranty: String?
 }

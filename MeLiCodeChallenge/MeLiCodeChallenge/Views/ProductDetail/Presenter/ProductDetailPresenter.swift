@@ -11,7 +11,7 @@ class ProductDetailPresenter {
     
     private var productDetailAdapter: ProductDetailAdapterProtocol
     private var view: ProductDetailViewProtocol
-    private var error: NetworkingError
+    private var error: APIError
     private var errorLoadingData: Bool
     
     init(productDetailAdapter: ProductDetailAdapterProtocol,
@@ -27,7 +27,7 @@ class ProductDetailPresenter {
 //MARK: ProductPresenterProtocol
 extension ProductDetailPresenter: ProductDetailPresenterProtocol {
     func loadProductDetail(byProductId productId: String) {
-        productDetailAdapter.fetchProductsDetail(byProductId: productId) { [weak self] (result: Result<ProductDetailModel, NetworkingError>) in
+        productDetailAdapter.fetchProductsDetail(byProductId: productId) { [weak self] (result: Result<ProductDetailModel, APIError>) in
             
             guard let self = self else {
                 return
@@ -55,7 +55,7 @@ extension ProductDetailPresenter {
         view.showErrorObservable = true
     }
     
-    private func errorDescription(_ error: NetworkingError) -> String {
+    private func errorDescription(_ error: APIError) -> String {
         guard error.localizedDescription.isEmpty else {
             return Constants.Categories.Localizable.alertErrorDescription
         }

@@ -10,11 +10,11 @@ import Foundation
 /// Interface to comunicate to Meli categories endpoints
 protocol ProductAdapterProtocol {
     func fetchProducts(byQuery query: String,
-                       handler: @escaping (Result<[ProductModel], NetworkingError>) -> Void)
+                       handler: @escaping (Result<[ProductModel], APIError>) -> Void)
     
     func fetchProductDetail(withId id: String,
-                            handler: @escaping (Result<ProductDetailModel, NetworkingError>) -> Void)
+                            handler: @escaping (Result<ProductDetailModel, APIError>) -> Void)
     
     func fetchProducts(byCategory categoryId: String,
-                       handler: @escaping (Result<[ProductModel], NetworkingError>) -> Void)
+                       handler: @escaping (Result<[ProductModel], APIError>) -> Void)
 }

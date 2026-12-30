@@ -14,7 +14,7 @@ class HomePresenter {
     private var categoryAdapter: CategoryAdapterProtocol
     private var productAdapter: ProductAdapterProtocol
     private var view: HomeViewProtocol
-    private var error: NetworkingError
+    private var error: APIError
     private var errorLoadingData: Bool
 
     init(categoryAdapter: CategoryAdapterProtocol,
@@ -36,7 +36,7 @@ extension HomePresenter: HomePresenterProtocol {
     func loadCategories() {
         view.isLoadingObservable = true
         
-        categoryAdapter.fetchCategories { [weak self] (data: Result<[CategoryModel], NetworkingError>) in
+        categoryAdapter.fetchCategories { [weak self] (data: Result<[CategoryModel], APIError>) in
             guard let self = self else {
                 return
             }
@@ -50,7 +50,7 @@ extension HomePresenter: HomePresenterProtocol {
                 categories.forEach { (category: CategoryModel) in
                     dispatchGroup.enter()
                     
-                    self.categoryAdapter.fetchCategory(withId: category.id) {(categoryDetail: Result<CategoryModel, NetworkingError>) in
+                    self.categoryAdapter.fetchCategory(withId: category.id) {(categoryDetail: Result<CategoryModel, APIError>) in
                         
                         switch categoryDetail {
                         case .success(let categoryDetail):
@@ -85,7 +85,7 @@ extension HomePresenter: HomePresenterProtocol {
     func loadProducts(byText text: String) {
         view.isLoadingObservable  = true
 
-        productAdapter.fetchProducts(byQuery: text) { [weak self] (response: Result<[ProductModel], NetworkingError>) in
+        productAdapter.fetchProducts(byQuery: text) { [weak self] (response: Result<[ProductModel], APIError>) in
             guard let self = self else {
                 return
             }
@@ -123,7 +123,7 @@ extension HomePresenter {
         view.showErrorObservable = true
     }
     
-    private func errorDescription(_ error: NetworkingError) -> String {
+    private func errorDescription(_ error: APIError) -> String {
         guard error.localizedDescription.isEmpty else {
             return Constants.Categories.Localizable.alertErrorDescription
         }

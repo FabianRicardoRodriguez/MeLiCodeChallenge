@@ -11,7 +11,7 @@ class ProductPresenter {
     
     private var productAdapter: ProductAdapterProtocol
     private var view: ProductListViewProtocol
-    private var error: NetworkingError
+    private var error: APIError
     private var errorLoadingData: Bool
     
     init(productAdapter: ProductAdapterProtocol,
@@ -29,7 +29,7 @@ extension ProductPresenter: ProductPresenterProtocol {
     func loadProducts(byCategory categoryId: String) {
         view.isLoadingObservable  = true
 
-        productAdapter.fetchProducts(byCategory: categoryId) { [weak self] (response: Result<[ProductModel], NetworkingError>) in
+        productAdapter.fetchProducts(byCategory: categoryId) { [weak self] (response: Result<[ProductModel], APIError>) in
             guard let self = self else {
                 return
             }
@@ -51,7 +51,7 @@ extension ProductPresenter: ProductPresenterProtocol {
     func loadProducts(byQuery query: String) {
         view.isLoadingObservable  = true
 
-        productAdapter.fetchProducts(byQuery: query) { [weak self] (response: Result<[ProductModel], NetworkingError>) in
+        productAdapter.fetchProducts(byQuery: query) { [weak self] (response: Result<[ProductModel], APIError>) in
             guard let self = self else {
                 return
             }
@@ -83,7 +83,7 @@ extension ProductPresenter {
         view.showErrorObservable = true
     }
     
-    private func errorDescription(_ error: NetworkingError) -> String {
+    private func errorDescription(_ error: APIError) -> String {
         guard error.localizedDescription.isEmpty else {
             return Constants.Categories.Localizable.alertErrorDescription
         }

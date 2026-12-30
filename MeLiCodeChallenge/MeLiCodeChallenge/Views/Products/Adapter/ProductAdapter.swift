@@ -1,8 +1,6 @@
 //
-//  ProducListAdapter.swift
+//  ProductAdapter.swift
 //  MeLiCodeChallenge
-//
-//  Created by Fabián Ricardo Rodríguez Avellaneda on 23/06/21.
 //
 
 import Foundation
@@ -10,41 +8,42 @@ import Foundation
 class ProductAdapter {
     // MARK: - Properties
     let productServices = ServicesProvider.create(repository: ItemServicesProtocol.self)
-    typealias ProductsResponse = Result<[Category], NetworkingError>
-    typealias ProductDetailResponse = Result<Category, NetworkingError>
 }
 
+// The presenters still use completion handlers, so the adapter bridges to the
+// async services with a Task. The catalog repository replaces this bridge.
 extension ProductAdapter: ProductAdapterProtocol {
-    func fetchProducts(byQuery query: String, handler: @escaping (Result<[ProductModel], NetworkingError>) -> Void) {
-        productServices.getItems(fromSite: Constants.Categories.Localizable.site,
-                                 byQuery: query) { (response: Result<[Item], NetworkingError>) in
-            switch response {
-            case .success(let products):
-                handler(.success(products.map({ $0.model })))
-            case .failure(let error):
+    func fetchProducts(byQuery query: String, handler: @escaping (Result<[ProductModel], APIError>) -> Void) {
+        let services = productServices
+        Task {
+            do throws(APIError) {
+                let items = try await services.getItems(fromSite: Constants.Categories.Localizable.site, byQuery: query)
+                handler(.success(items.map({ $0.model })))
+            } catch {
                 handler(.failure(error))
             }
         }
     }
-    
-    func fetchProductDetail(withId id: String, handler: @escaping (Result<ProductDetailModel, NetworkingError>) -> Void) {
-        productServices.getItemDetail(id: id) { (response: Result<ItemDetail, NetworkingError>) in
-            switch response {
-            case .success(let item):
-                handler(.success(item.model))
-            case .failure(let error):
+
+    func fetchProductDetail(withId id: String, handler: @escaping (Result<ProductDetailModel, APIError>) -> Void) {
+        let services = productServices
+        Task {
+            do throws(APIError) {
+                handler(.success(try await services.getItemDetail(id: id).model))
+            } catch {
                 handler(.failure(error))
             }
         }
     }
-    
+
     func fetchProducts(byCategory categoryId: String,
-                       handler: @escaping (Result<[ProductModel], NetworkingError>) -> Void) {
-        productServices.getItems(fromSite: Constants.Categories.Localizable.site, byCategory: categoryId) { (response: Result<[Item], NetworkingError>) in
-            switch response {
-            case .success(let products):
-                handler(.success(products.map({ $0.model })))
-            case .failure(let error):
+                       handler: @escaping (Result<[ProductModel], APIError>) -> Void) {
+        let services = productServices
+        Task {
+            do throws(APIError) {
+                let items = try await services.getItems(fromSite: Constants.Categories.Localizable.site, byCategory: categoryId)
+                handler(.success(items.map({ $0.model })))
+            } catch {
                 handler(.failure(error))
             }
         }
